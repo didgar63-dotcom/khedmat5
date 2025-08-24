@@ -1,0 +1,1 @@
+import { NextResponse } from 'next/server'; export async function POST(request){ const { email,password } = await request.json(); if(!email||!password) return NextResponse.json({error:'Missing fields'},{status:400}); return NextResponse.json({ token:'mock-token-123', user:{email} }); }

@@ -1,0 +1,5 @@
+import NavBar from '../../components/NavBar';import Footer from '../../components/Footer';
+
+async function getCourses(){ const res = await fetch('/api/courses', { cache: 'no-store' }); if(!res.ok) return []; return res.json(); }
+
+export default async function Courses(){ const courses = await getCourses(); return ( <><NavBar/><main className='container py-10'><h1 className='text-2xl font-extrabold text-blue-900 mb-6'>همه دوره‌ها</h1><div className='grid sm:grid-cols-2 lg:grid-cols-3 gap-6'>{courses.map((c)=>(<div key={c.slug} className='card'><img src={c.image} alt={c.title} className='rounded-xl mb-3' /><div className='font-bold'>{c.title}</div><div className='text-sm text-gray-600 mt-1'>{c.summary}</div><div className='mt-3 flex items-center justify-between'><span className='text-blue-800 font-bold'>{c.price.toLocaleString('fa-IR')} تومان</span><a href='#' className='btn btn-primary'>ثبت‌نام</a></div></div>))}</div></main><Footer/></> ); }

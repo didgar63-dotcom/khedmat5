@@ -1,0 +1,2 @@
+import { NextResponse } from 'next/server';
+export async function GET(){ const data=[{title:'دوره برنامه‌نویسی مدرن',slug:'modern-coding',summary:'از مبانی تا معماری و الگوها',price:1490000,image:'/images/course1.jpg'},{title:'طراحی وب حرفه‌ای',slug:'pro-web-design',summary:'UI/UX، TailwindCSS و Next.js',price:1290000,image:'/images/course2.jpg'},{title:'هوش مصنوعی کاربردی',slug:'applied-ai',summary:'یادگیری ماشین و دیپ‌لرنینگ',price:1890000,image:'/images/course3.jpg'}]; return NextResponse.json(data);}

@@ -1,0 +1,1 @@
+export default function Footer(){return (<footer className='site'>© 2025 آکادمی دیدگر — همه حقوق محفوظ است.</footer>);}
